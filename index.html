@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agente Heuristico de Labirinto</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="hud">
+        <h1>Agente Heuristico de Labirinto</h1>
+        <p>A busca A* autonoma encontra a melhor rota do inicio ao objetivo.</p>
+      </header>
+
+      <section class="controls" aria-label="Controles do jogo">
+        <label for="tamanhoLabirinto">Tamanho do labirinto</label>
+        <input id="tamanhoLabirinto" type="range" min="15" max="39" step="2" value="25" />
+        <span id="valorTamanhoLabirinto">25 x 25</span>
+
+        <label for="velocidade">Velocidade do agente</label>
+        <input id="velocidade" type="range" min="10" max="80" value="35" />
+        <span id="valorVelocidade">35 ms</span>
+
+        <button id="novoLabirintoBtn" type="button">Novo labirinto</button>
+        <button id="resolverBtn" type="button">Resolver automaticamente</button>
+        <button id="passoBtn" type="button">Resolver passo a passo</button>
+      </section>
+
+      <section class="stage-wrap">
+        <canvas id="labirintoCanvas" width="700" height="700" aria-label="Canvas 2D do labirinto"></canvas>
+      </section>
+
+      <footer class="status">
+        <div>Inicio: <strong id="posInicio">(1, 1)</strong></div>
+        <div>Objetivo: <strong id="posObjetivo">(23, 23)</strong></div>
+        <div>Expandidos: <strong id="contagemExpandidos">0</strong></div>
+        <div>Tamanho do caminho: <strong id="tamanhoCaminho">0</strong></div>
+        <div>Estado: <strong id="estadoAgente">parado</strong></div>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
